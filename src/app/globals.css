@@ -154,8 +154,24 @@ body {
   100% { transform: scaleX(0); transform-origin: right; }
 }
 
+/* Mini terminal: the panel rises in; a section reached by a command gets a brief full-width tint
+   (box-shadow paints past the column without adding horizontal scroll; clip-path keeps it to the section's height). */
+.term-in { animation: term-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes term-in {
+  from { transform: translateY(1rem); opacity: 0; }
+}
+.term-hit {
+  clip-path: inset(0 -100vmax);
+  animation: term-hit 1.1s ease-out;
+}
+@keyframes term-hit {
+  from { background-color: var(--accent-soft); box-shadow: 0 0 0 100vmax var(--accent-soft); }
+  to { background-color: transparent; box-shadow: 0 0 0 100vmax transparent; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .term-in { animation: none; }
   .monogram-draw path { animation: none; stroke-dashoffset: 0; }
   .timeline > li[data-current]::after { animation: none; opacity: 0; }
 }

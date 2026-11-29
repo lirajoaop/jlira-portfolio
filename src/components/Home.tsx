@@ -1,6 +1,7 @@
 import { content, site, type Locale, type Project } from "@/content/content";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
+import { Terminal } from "./Terminal";
 import { FlowExplorer } from "./FlowExplorer";
 import { ProjectGallery } from "./ProjectGallery";
 import { GlossaryText } from "./GlossaryText";
@@ -68,6 +69,7 @@ function Hero({ locale }: { locale: Locale }) {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
+            <Terminal t={c.terminal} projects={c.projects.items.map(({ slug, name }) => ({ slug, name }))} person={{ name: site.name, email: site.email, cv: site.cv[locale] }} />
             <MobileMenu label={c.ui.menu} navId="mobile-nav" />
             <a href={c.ui.switchLangHref} hrefLang={locale === "pt" ? "en" : "pt-BR"} className="grid h-9 place-items-center rounded-md border border-band-ink/60 px-2.5 text-sm font-medium transition-colors hover:bg-band-ink hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink">
               {c.ui.switchLang}
