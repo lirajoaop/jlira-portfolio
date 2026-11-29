@@ -3,6 +3,8 @@ import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { FlowExplorer } from "./FlowExplorer";
 import { ProjectGallery } from "./ProjectGallery";
+import { GlossaryText } from "./GlossaryText";
+import { IpsativeDemo } from "./IpsativeDemo";
 import { StackExplorer } from "./StackExplorer";
 import { RevealTitles } from "./RevealTitles";
 import { blockLabel, ButtonLink, Icon, Monogram, Section, Tag } from "./ui";
@@ -169,7 +171,13 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
       <h3 id={`${p.slug}-name`} className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h3>
       <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-pretty">{p.tagline}</p>
 
-      {p.images && <ProjectGallery shots={p.images} label={l.galleryLabel} />}
+      {p.images && (
+        <ProjectGallery
+          shots={p.images}
+          label={l.galleryLabel}
+          extra={p.demo && { label: p.demo.tab, badge: p.demo.badge, content: <IpsativeDemo copy={p.demo} /> }}
+        />
+      )}
       {p.flow && <FlowExplorer steps={p.flow} label={l.flowLabel} hint={l.flowHint} />}
 
       {/* Three levels: section label (small, accent), item title (bold), body (muted) */}
@@ -189,7 +197,9 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
         {p.decisions.map((d) => (
           <div key={d.title} className="grid gap-1 border-t border-line py-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8">
             <dt className="font-bold text-pretty">{d.title}</dt>
-            <dd className="leading-relaxed text-muted">{d.body}</dd>
+            <dd className="leading-relaxed text-muted">
+              {d.terms ? <GlossaryText body={d.body} terms={d.terms} see={l.glossarySee} close={l.glossaryClose} /> : d.body}
+            </dd>
           </div>
         ))}
       </dl>
