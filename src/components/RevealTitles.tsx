@@ -14,7 +14,7 @@ export function RevealTitles() {
           io.unobserve(e.target);
         }
       },
-      { threshold: 0.6 },
+      { threshold: 0 },
     );
     for (const el of document.querySelectorAll<HTMLElement>(".reveal")) {
       if (el.getBoundingClientRect().top < innerHeight) continue;
