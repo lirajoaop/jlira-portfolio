@@ -23,6 +23,30 @@ export type StackItem = {
   used?: { where: string; what: string }[];
 };
 
+/** A term in a decision's body that opens a short definition; `text` must appear verbatim in the body. */
+export type GlossaryTerm = { id: "aq" | "ips"; text: string; title: string; def: string; example: string };
+
+/** Copy for the PsiEncontra scoring demo. `{names}`, `{mean}` and `{n}` are filled in by the component. */
+export type IpsativeDemoCopy = {
+  tab: string;
+  badge: string;
+  title: string;
+  note: string;
+  rawLegend: string;
+  ipsLegend: string;
+  rawShort: string;
+  ipsShort: string;
+  rankFormat: string;
+  numberLocale: string;
+  and: string;
+  dims: { key: string; label: string; example: number }[];
+  styleOn: string;
+  styleOff: string;
+  flat: string;
+  reset: string;
+  messages: { idle: string; shifted: string; unshifted: string; flat: string; ceilingOne: string; ceilingMany: string; ips: string };
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -30,11 +54,12 @@ export type Project = {
   tagline: string;
   problem: string;
   solution: string;
-  decisions: { title: string; body: string }[];
+  decisions: { title: string; body: string; terms?: GlossaryTerm[] }[];
   stack: string[];
   links: { label: string; href: string; primary?: boolean }[];
   images?: { src: string; alt: string; label: string }[];
   flow?: { step: string; detail: string }[];
+  demo?: IpsativeDemoCopy;
 };
 
 export type Content = {
@@ -76,6 +101,8 @@ export type Content = {
     flowLabel: string;
     flowHint: string;
     galleryLabel: string;
+    glossarySee: string;
+    glossaryClose: string;
     items: Project[];
   };
   stack: {
@@ -201,6 +228,8 @@ const pt: Content = {
     flowLabel: "Fluxo de uma requisição",
     flowHint: "Toque numa etapa para ver o que ela faz.",
     galleryLabel: "Telas do PsiEncontra",
+    glossarySee: "Ver na prática",
+    glossaryClose: "Fechar",
     items: [
       {
         slug: "psiencontra",
@@ -216,6 +245,22 @@ const pt: Content = {
           {
             title: "Pontuação determinística em Go",
             body: "No modo detalhado uso normalização ipsativa, que mede o desvio de cada pessoa em relação à própria média. Isso anula o viés de aquiescência e torna o resultado reproduzível. A IA só escreve os textos, não dá a nota.",
+            terms: [
+              {
+                id: "ips",
+                text: "normalização ipsativa",
+                title: "Normalização ipsativa",
+                def: "Comparar cada resposta com a média da própria pessoa, e não com a escala de 1 a 5. A nota indica o que ela prefere mais e o que prefere menos.",
+                example: "Exemplo: um 4 de quem marca quase tudo 5 é uma preferência fraca. Um 4 de quem costuma marcar 2 é uma preferência forte.",
+              },
+              {
+                id: "aq",
+                text: "viés de aquiescência",
+                title: "Viés de aquiescência",
+                def: "A tendência de concordar com as afirmações quase sempre, qualquer que seja o conteúdo.",
+                example: "Exemplo: duas estudantes preferem Psicanálise a TCC na mesma medida, mas uma marca 4 e 2, e a outra, que concorda com tudo, marca 5 e 3. Pela nota bruta, a segunda parece gostar mais das duas abordagens.",
+              },
+            ],
           },
           {
             title: "IA com fallback automático",
@@ -239,6 +284,38 @@ const pt: Content = {
           { label: "Ver ao vivo", href: "https://psiencontra.vercel.app", primary: true },
           { label: "Código", href: "https://github.com/lirajoaop/psiencontra" },
         ],
+        demo: {
+          tab: "Pontuação",
+          badge: "interativo",
+          title: "Como a nota é calculada",
+          note: "Simulação reduzida: 1 resposta por abordagem. No app são 5, com uma invertida.",
+          rawLegend: "Nota bruta (média de 1 a 5)",
+          ipsLegend: "Nota ipsativa (5 a 95)",
+          rawShort: "Bruta",
+          ipsShort: "Ipsativa",
+          rankFormat: "{n}º",
+          numberLocale: "pt-BR",
+          and: "e",
+          dims: [
+            { key: "psicanalise", label: "Psicanálise", example: 4 },
+            { key: "tcc", label: "TCC", example: 2 },
+            { key: "humanismo", label: "Humanismo", example: 3 },
+            { key: "gestalt", label: "Gestalt", example: 1 },
+          ],
+          styleOn: "Responder tudo +1",
+          styleOff: "Voltar ao estilo original",
+          flat: "Tudo igual",
+          reset: "Voltar ao exemplo",
+          messages: {
+            idle: "Mude as respostas ou aperte “Responder tudo +1” para simular a mesma pessoa com um estilo de resposta mais concordante.",
+            shifted: "Mesma pessoa, estilo mais concordante: as notas brutas subiram, mas o perfil ipsativo e o ranking não mudaram. A nota mede preferência relativa, não o quanto a pessoa concorda com tudo.",
+            unshifted: "Estilo original de volta. O perfil ipsativo continua o mesmo.",
+            flat: "Todas as respostas iguais: não há preferência relativa, então todas as abordagens ficam em 50.",
+            ceilingOne: "{names} já estava em 5 e não pôde subir. A preferência relativa mudou e, por isso, o perfil também mudou: é o efeito teto da escala.",
+            ceilingMany: "{names} já estavam em 5 e não puderam subir. A preferência relativa mudou e, por isso, o perfil também mudou: é o efeito teto da escala.",
+            ips: "As barras azuis são a nota ipsativa: cada abordagem comparada com a média das próprias respostas ({mean} neste exemplo). A mais acima da média vira 95, e a mais abaixo vira 5.",
+          },
+        },
         images: [
           { src: "/projects/result.png", label: "Resultado", alt: "Tela de resultado do PsiEncontra com gráficos radar de abordagens teóricas e campos de atuação" },
           { src: "/projects/questionnaire.png", label: "Questionário", alt: "Pergunta 15 de 76 do modo detalhado do PsiEncontra, com escala de 1 (Discordo totalmente) a 5 (Concordo totalmente)" },
@@ -674,6 +751,8 @@ const en: Content = {
     flowLabel: "How a request flows",
     flowHint: "Tap a step to see what it does.",
     galleryLabel: "PsiEncontra screens",
+    glossarySee: "See it in action",
+    glossaryClose: "Close",
     items: [
       {
         slug: "psiencontra",
@@ -686,7 +765,26 @@ const en: Content = {
         solution:
           "There are two questionnaire modes. In the simple one, an AI interprets open-ended answers. The detailed one has about 76 Likert items scored by a deterministic algorithm. The output is a ranking of 8 approaches and 9 fields, radar charts, personalized explanations and a PDF export.",
         decisions: [
-          { title: "Deterministic scoring in Go", body: "The detailed mode uses ipsative normalization, which measures each person's deviation from their own mean. That cancels acquiescence bias and makes results reproducible. The AI only writes the text; it doesn't produce the score." },
+          {
+            title: "Deterministic scoring in Go",
+            body: "The detailed mode uses ipsative normalization, which measures each person's deviation from their own mean. That cancels acquiescence bias and makes results reproducible. The AI only writes the text; it doesn't produce the score.",
+            terms: [
+              {
+                id: "ips",
+                text: "ipsative normalization",
+                title: "Ipsative normalization",
+                def: "Comparing each answer with the person's own average instead of the 1 to 5 scale. The score shows what they prefer more and what they prefer less.",
+                example: "Example: a 4 from someone who marks almost everything 5 is a weak preference. A 4 from someone who usually marks 2 is a strong one.",
+              },
+              {
+                id: "aq",
+                text: "acquiescence bias",
+                title: "Acquiescence bias",
+                def: "The tendency to agree with statements almost regardless of what they say.",
+                example: "Example: two students prefer Psychoanalysis over CBT by the same margin, but one answers 4 and 2, and the other, who agrees with everything, answers 5 and 3. By raw score, the second seems to like both approaches more.",
+              },
+            ],
+          },
           { title: "AI with automatic fallback", body: "Gemini Flash-Lite is the primary provider. If it fails, the system switches to Groq (Llama 3.3 70B), so users still get an answer." },
           { title: "Scoped rate limiting", body: "Per-IP token bucket: 60 req/min overall, 10 on auth routes and 5 on answer submission, the most expensive route." },
           { title: "Anonymous flow with claim", body: "You can answer without an account. After signing in, you link that session to your account (JWT via cookie or Bearer, Google OAuth, bcrypt)." },
@@ -697,6 +795,38 @@ const en: Content = {
           { label: "Live demo", href: "https://psiencontra.vercel.app", primary: true },
           { label: "Code", href: "https://github.com/lirajoaop/psiencontra" },
         ],
+        demo: {
+          tab: "Scoring",
+          badge: "interactive",
+          title: "How the score is calculated",
+          note: "Reduced simulation: 1 answer per approach. The app uses 5, one of them reverse-coded.",
+          rawLegend: "Raw score (mean from 1 to 5)",
+          ipsLegend: "Ipsative score (5 to 95)",
+          rawShort: "Raw",
+          ipsShort: "Ipsative",
+          rankFormat: "#{n}",
+          numberLocale: "en",
+          and: "and",
+          dims: [
+            { key: "psicanalise", label: "Psychoanalysis", example: 4 },
+            { key: "tcc", label: "CBT", example: 2 },
+            { key: "humanismo", label: "Humanism", example: 3 },
+            { key: "gestalt", label: "Gestalt", example: 1 },
+          ],
+          styleOn: "Answer everything +1",
+          styleOff: "Back to the original style",
+          flat: "All equal",
+          reset: "Back to the example",
+          messages: {
+            idle: "Change the answers or press “Answer everything +1” to simulate the same person with a more agreeable answering style.",
+            shifted: "Same person, more agreeable style: the raw scores went up, but the ipsative profile and the ranking stayed the same. The score measures relative preference, not how much the person agrees with everything.",
+            unshifted: "Original style back. The ipsative profile is still the same.",
+            flat: "All answers are equal: there is no relative preference, so every approach scores 50.",
+            ceilingOne: "{names} was already at 5 and couldn't go up. The relative preference changed, so the profile changed too: that's the scale's ceiling effect.",
+            ceilingMany: "{names} were already at 5 and couldn't go up. The relative preference changed, so the profile changed too: that's the scale's ceiling effect.",
+            ips: "The blue bars are the ipsative score: each approach compared with the mean of the person's own answers ({mean} in this example). The one furthest above the mean becomes 95, and the one furthest below becomes 5.",
+          },
+        },
         images: [
           { src: "/projects/result.png", label: "Results", alt: "PsiEncontra results screen with radar charts for theoretical approaches and fields of practice" },
           { src: "/projects/questionnaire.png", label: "Questionnaire", alt: "Question 15 of 76 in the PsiEncontra detailed mode, with a 1 (strongly disagree) to 5 (strongly agree) scale" },
