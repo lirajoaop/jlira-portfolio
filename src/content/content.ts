@@ -145,7 +145,42 @@ export type Content = {
     body: string;
     email: string;
   };
+  terminal: TerminalCopy;
   footer: string;
+};
+
+/**
+ * Copy for the mini terminal. In messages, `{name}` is filled in by the component and shown in bold;
+ * text between backticks is a command the visitor can tap to run.
+ */
+export type TerminalCopy = {
+  button: string;
+  close: string;
+  input: string;
+  placeholder: string;
+  suggestions: string;
+  welcome: string;
+  /** Folder name per section id; the visitor can `cd` to either the folder or the id. */
+  dirs: { id: string; dir: string }[];
+  args: { section: string; project: string };
+  help: { help: string; ls: string; cd: string; whoami: string; open: string; theme: string; email: string; cv: string; clear: string };
+  whoami: string[];
+  msg: {
+    notFound: string;
+    didYouMean: string;
+    typeHelp: string;
+    noSection: string;
+    top: string;
+    projects: string;
+    opening: string;
+    theme: string;
+    light: string;
+    dark: string;
+    copied: string;
+    copyFailed: string;
+    cv: string;
+    sudo: string;
+  };
 };
 
 const pt: Content = {
@@ -668,6 +703,56 @@ const pt: Content = {
     body: "Gosto de conversar sobre Go, backend e produtos bem feitos. Se quiser trocar uma ideia, me chama.",
     email: "Enviar e-mail",
   },
+  terminal: {
+    button: "Terminal",
+    close: "Fechar terminal",
+    input: "Comando",
+    placeholder: "digite help",
+    suggestions: "Comandos sugeridos",
+    welcome: "Digite `help` ou toque num comando abaixo.",
+    dirs: [
+      { id: "experiencia", dir: "experiencia" },
+      { id: "projetos", dir: "projetos" },
+      { id: "stack", dir: "stack" },
+      { id: "formacao", dir: "formacao" },
+      { id: "publicacoes", dir: "publicacoes" },
+      { id: "sobre", dir: "sobre" },
+      { id: "contato", dir: "contato" },
+    ],
+    args: { section: "<seção>", project: "<projeto>" },
+    help: {
+      help: "lista os comandos",
+      ls: "mostra as seções do site",
+      cd: "vai até a seção na página",
+      whoami: "quem eu sou, em três linhas",
+      open: "abre o estudo de caso",
+      theme: "troca o tema do site",
+      email: "copia o meu e-mail",
+      cv: "link do currículo em PDF",
+      clear: "limpa a tela",
+    },
+    whoami: [
+      "{name}, desenvolvedor fullstack na PontoGO, em Fortaleza.",
+      "APIs em Go com cache em Redis e apps em React, Next.js e React Native em produção.",
+      "Formado em Psicologia pela UFC. Use `cd sobre` para a história da virada.",
+    ],
+    msg: {
+      notFound: "Comando não encontrado: {name}.",
+      didYouMean: "Você quis dizer `{name}`?",
+      typeHelp: "Digite `help`.",
+      noSection: "Não existe a seção {name}. Use `ls` para ver as que existem.",
+      top: "De volta ao topo.",
+      projects: "Projetos:",
+      opening: "Abrindo o estudo de caso do {name} na página.",
+      theme: "Tema {name}.",
+      light: "claro",
+      dark: "escuro",
+      copied: "Copiado.",
+      copyFailed: "Não deu para copiar aqui. Selecione o endereço acima.",
+      cv: "Currículo em PDF:",
+      sudo: "Sem permissão por aqui. Mas dá para me mandar um e-mail: `email`",
+    },
+  },
   footer: "Feito com Next.js e Tailwind CSS, publicado na Vercel.",
 };
 
@@ -1166,6 +1251,56 @@ const en: Content = {
     title: "Let's talk",
     body: "I enjoy talking about Go, backend and well-built products. If you'd like to swap ideas, reach out.",
     email: "Send an email",
+  },
+  terminal: {
+    button: "Terminal",
+    close: "Close terminal",
+    input: "Command",
+    placeholder: "type help",
+    suggestions: "Suggested commands",
+    welcome: "Type `help` or tap a command below.",
+    dirs: [
+      { id: "experiencia", dir: "experience" },
+      { id: "projetos", dir: "projects" },
+      { id: "stack", dir: "stack" },
+      { id: "formacao", dir: "education" },
+      { id: "publicacoes", dir: "publications" },
+      { id: "sobre", dir: "about" },
+      { id: "contato", dir: "contact" },
+    ],
+    args: { section: "<section>", project: "<project>" },
+    help: {
+      help: "lists the commands",
+      ls: "shows the site's sections",
+      cd: "jumps to the section on the page",
+      whoami: "who I am, in three lines",
+      open: "opens the case study",
+      theme: "switches the site's theme",
+      email: "copies my email",
+      cv: "link to my résumé (PDF)",
+      clear: "clears the screen",
+    },
+    whoami: [
+      "{name}, fullstack developer at PontoGO, in Fortaleza, Brazil.",
+      "Go APIs with Redis caching, and React, Next.js and React Native apps in production.",
+      "Psychology degree from UFC. Try `cd about` for how I switched careers.",
+    ],
+    msg: {
+      notFound: "Command not found: {name}.",
+      didYouMean: "Did you mean `{name}`?",
+      typeHelp: "Type `help`.",
+      noSection: "There's no section called {name}. Use `ls` to see the ones that exist.",
+      top: "Back to the top.",
+      projects: "Projects:",
+      opening: "Opening the {name} case study on the page.",
+      theme: "{name} theme.",
+      light: "Light",
+      dark: "Dark",
+      copied: "Copied.",
+      copyFailed: "Couldn't copy here. Select the address above.",
+      cv: "Résumé (PDF):",
+      sudo: "No permission here. But you can send me an email: `email`",
+    },
   },
   footer: "Built with Next.js and Tailwind CSS, deployed on Vercel.",
 };
