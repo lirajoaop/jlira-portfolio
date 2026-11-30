@@ -146,7 +146,6 @@ export type Content = {
     email: string;
   };
   terminal: TerminalCopy;
-  footer: string;
 };
 
 /**
@@ -753,7 +752,6 @@ const pt: Content = {
       sudo: "Sem permissão por aqui. Mas dá para me mandar um e-mail: `email`",
     },
   },
-  footer: "Feito com Next.js e Tailwind CSS, publicado na Vercel.",
 };
 
 const en: Content = {
@@ -1302,7 +1300,6 @@ const en: Content = {
       sudo: "No permission here. But you can send me an email: `email`",
     },
   },
-  footer: "Built with Next.js and Tailwind CSS, deployed on Vercel.",
 };
 
 export const content: Record<Locale, Content> = { pt, en };
