@@ -319,7 +319,7 @@ const pt: Content = {
           },
           {
             title: "Testes em três camadas: banco, lógica e ponta a ponta",
-            body: "252 asserções em pgTAP testam as regras de acesso direto no PostgreSQL, a última barreira: valem para o app, para a API e para quem chamar o banco com a chave pública. 236 testes de unidade (Vitest) cobrem as regras puras, o normalizador e a fila de sincronização. 50 testes de ponta a ponta com Playwright cobrem o app, entre eles um teste de aceitação com dois celulares: um trabalha offline, os dois editam a mesma ficha, o conflito é resolvido e a ficha muda de responsável. Uma auditoria com axe verifica a acessibilidade, e outro teste confere as telas de 320 px.",
+            body: "252 asserções em pgTAP testam as regras de acesso direto no PostgreSQL, a última barreira: valem para o app, para a API e para quem chamar o banco com a chave pública. 246 testes de unidade (Vitest) cobrem as regras puras, o normalizador e a fila de sincronização. Mais de 50 testes de ponta a ponta com Playwright cobrem o app, entre eles um teste de aceitação com dois celulares: um trabalha offline, os dois editam a mesma ficha, o conflito é resolvido e a ficha muda de responsável. Uma auditoria com axe verifica a acessibilidade, e outro teste confere as telas de 320 px.",
           },
         ],
         stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth e RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
@@ -952,7 +952,7 @@ const en: Content = {
           },
           {
             title: "Tests in three layers: database, logic and end to end",
-            body: "252 pgTAP assertions test the access rules directly in PostgreSQL, the last barrier: they hold for the app, for the API and for anyone calling the database with the public key. 236 unit tests (Vitest) cover the pure rules, the normalizer and the sync queue. 50 end-to-end tests with Playwright cover the app, including an acceptance test with two phones: one works offline, both edit the same sheet, the conflict is resolved and the sheet changes owner. An axe audit checks accessibility, and another test checks the 320 px screens.",
+            body: "252 pgTAP assertions test the access rules directly in PostgreSQL, the last barrier: they hold for the app, for the API and for anyone calling the database with the public key. 246 unit tests (Vitest) cover the pure rules, the normalizer and the sync queue. More than 50 end-to-end tests with Playwright cover the app, including an acceptance test with two phones: one works offline, both edit the same sheet, the conflict is resolved and the sheet changes owner. An axe audit checks accessibility, and another test checks the 320 px screens.",
           },
         ],
         stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth and RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
