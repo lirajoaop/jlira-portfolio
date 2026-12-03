@@ -6,9 +6,9 @@ import { DEMO_EVENT } from "./IpsativeDemo";
 
 /**
  * Body text whose glossary terms open a short definition right below it,
- * with an example and a shortcut that runs the concept in the demo.
+ * with an example and, when `see` is given, a shortcut that runs the concept in the demo.
  */
-export function GlossaryText({ body, terms, see, close }: { body: string; terms: GlossaryTerm[]; see: string; close: string }) {
+export function GlossaryText({ body, terms, see, close }: { body: string; terms: GlossaryTerm[]; see?: string; close: string }) {
   const [open, setOpen] = useState<GlossaryTerm["id"] | null>(null);
   const panelId = useId();
   const triggers = useRef<Partial<Record<GlossaryTerm["id"], HTMLButtonElement | null>>>({});
@@ -65,13 +65,15 @@ export function GlossaryText({ body, terms, see, close }: { body: string; terms:
             <span className="mt-1 block text-fg">{term.def}</span>
             <span className="mt-2 block text-sm">{term.example}</span>
             <span className="mt-3 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent(DEMO_EVENT, { detail: term.id }))}
-                className="rounded-md border border-accent px-3 py-1 text-sm font-bold text-accent transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {see}
-              </button>
+              {see && (
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent(DEMO_EVENT, { detail: term.id }))}
+                  className="rounded-md border border-accent px-3 py-1 text-sm font-bold text-accent transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {see}
+                </button>
+              )}
               <button type="button" onClick={shut} className="rounded-sm text-sm underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 {close}
               </button>

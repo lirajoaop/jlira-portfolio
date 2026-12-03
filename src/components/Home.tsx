@@ -170,13 +170,18 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
         <span aria-hidden className="h-px w-6 bg-accent/50 self-center" />
         {p.kicker}
       </p>
-      <h3 id={`${p.slug}-name`} className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h3>
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h3 id={`${p.slug}-name`} className="text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h3>
+        {p.badges?.map((b) => (
+          <span key={b} className="rounded-full bg-accent-soft px-2.5 py-0.5 text-sm font-medium text-accent">{b}</span>
+        ))}
+      </div>
       <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-pretty">{p.tagline}</p>
 
       {p.images && (
         <ProjectGallery
           shots={p.images}
-          label={l.galleryLabel}
+          label={p.galleryLabel ?? l.galleryLabel}
           extra={p.demo && { label: p.demo.tab, badge: p.demo.badge, content: <IpsativeDemo copy={p.demo} /> }}
         />
       )}
@@ -200,7 +205,7 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
           <div key={d.title} className="grid gap-1 border-t border-line py-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8">
             <dt className="font-bold text-pretty">{d.title}</dt>
             <dd className="leading-relaxed text-muted">
-              {d.terms ? <GlossaryText body={d.body} terms={d.terms} see={l.glossarySee} close={l.glossaryClose} /> : d.body}
+              {d.terms ? <GlossaryText body={d.body} terms={d.terms} see={p.demo ? l.glossarySee : undefined} close={l.glossaryClose} /> : d.body}
             </dd>
           </div>
         ))}
@@ -219,6 +224,7 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
           </ButtonLink>
         ))}
       </div>
+      {p.linkNote && <p className="mt-3 max-w-[68ch] text-sm text-muted">{p.linkNote}</p>}
     </article>
   );
 }

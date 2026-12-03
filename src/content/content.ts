@@ -24,7 +24,7 @@ export type StackItem = {
 };
 
 /** A term in a decision's body that opens a short definition; `text` must appear verbatim in the body. */
-export type GlossaryTerm = { id: "aq" | "ips"; text: string; title: string; def: string; example: string };
+export type GlossaryTerm = { id: string; text: string; title: string; def: string; example: string };
 
 /** Copy for the PsiEncontra scoring demo. `{names}`, `{mean}` and `{n}` are filled in by the component. */
 export type IpsativeDemoCopy = {
@@ -51,12 +51,18 @@ export type Project = {
   slug: string;
   name: string;
   kicker: string;
+  /** Accessible name of the screenshot switcher; falls back to `projects.galleryLabel`. */
+  galleryLabel?: string;
+  /** Short status pills shown next to the name (e.g. "In development", "Private code"). */
+  badges?: string[];
   tagline: string;
   problem: string;
   solution: string;
   decisions: { title: string; body: string; terms?: GlossaryTerm[] }[];
   stack: string[];
   links: { label: string; href: string; primary?: boolean }[];
+  /** Small line under the buttons (e.g. demo credentials). */
+  linkNote?: string;
   images?: { src: string; alt: string; label: string }[];
   flow?: { step: string; detail: string }[];
   demo?: IpsativeDemoCopy;
@@ -255,7 +261,7 @@ const pt: Content = {
   },
   projects: {
     label: "Projetos",
-    title: "Dois estudos de caso, os dois no ar e com código aberto",
+    title: "Três estudos de caso, todos no ar",
     problemLabel: "Problema",
     solutionLabel: "Solução",
     decisionsLabel: "Decisões técnicas",
@@ -265,6 +271,67 @@ const pt: Content = {
     glossarySee: "Ver na prática",
     glossaryClose: "Fechar",
     items: [
+      {
+        slug: "rastrolab",
+        name: "RastroLab",
+        kicker: "Produto em desenvolvimento, já em uso em campo",
+        badges: ["Em desenvolvimento", "Código privado"],
+        tagline:
+          "Um app para o controle tecnológico de obras, começando pela ficha de concretagem. Nasceu de um pedido de um engenheiro de campo, que o usa em concretagens reais de uma obra de infraestrutura urbana.",
+        problem:
+          "Na fiscalização de uma concretagem, cada caminhão gera um registro: nota fiscal, horários de saída da usina, chegada e descarga, abatimento, temperatura, volume e água adicionada. O técnico preenche isso no canteiro, muitas vezes sem sinal, e depois monta o relatório no modelo da contratante. O ponto de partida foi uma ficha em HTML que guardava tudo no próprio celular: sem equipe, sem histórico e sem cópia fora do aparelho.",
+        solution:
+          "Um PWA que funciona sem internet e sincroniza quando o sinal volta. Cada técnico entra com usuário e senha criados pelo administrador, vê só as obras em que trabalha e registra as fichas no celular, com alertas em tempo real (tempo até a chegada, tempo até o fim da descarga, temperatura do concreto) e o relatório em PDF no modelo oficial. Cada ficha tem um responsável, pode ser passada para outro técnico e guarda o histórico de cada campo alterado. A primeira fase está concluída e em uso em campo desde novembro de 2026.",
+        decisions: [
+          {
+            title: "Sincronização própria, com conflito visível",
+            body: "O app é offline-first: cada registro tem um número de versão, e o que é feito sem conexão entra numa fila de saída e sobe quando o sinal volta. Se outra pessoa alterou a mesma ficha nesse meio-tempo, o app mostra o conflito a quem está editando, em vez de sobrescrever. Avaliei serviços prontos de sincronização, mas eles resolvem a edição simultânea de verdade, que aqui não existe: cada ficha tem um responsável por vez.",
+            terms: [
+              {
+                id: "offline",
+                text: "offline-first",
+                title: "Offline-first",
+                def: "O dado é gravado primeiro no aparelho e só depois enviado ao servidor. O app abre e funciona sem internet.",
+                example: "Exemplo: o técnico registra três caminhões no subsolo, sem sinal; ao subir, as três fichas sincronizam sozinhas.",
+              },
+            ],
+          },
+          {
+            title: "API em Go que nunca enxerga mais do que o usuário",
+            body: "A API roda cada requisição dentro de uma transação com a identidade de quem chamou, então as regras de acesso do banco (RLS) continuam valendo. O papel de banco da API não tem acesso a nenhuma tabela: uma consulta que esquecesse de assumir o usuário recebe “permissão negada”, e não os dados de todas as empresas.",
+            terms: [
+              {
+                id: "rls",
+                text: "RLS",
+                title: "RLS",
+                def: "Row-level security: regras dentro do PostgreSQL que decidem quais linhas cada usuário pode ler ou alterar.",
+                example: "Exemplo: um técnico da obra A pede a lista de fichas e o banco devolve só as da obra A, mesmo que a consulta não tenha filtro.",
+              },
+            ],
+          },
+          {
+            title: "O banco do celular como esquema distribuído",
+            body: "Cada celular atualiza o próprio banco quando abre o app, às vezes semanas depois e pulando versões. Toda ficha que entra no app (do aparelho, do servidor ou de um backup) passa por um único normalizador que preenche campos ausentes, e campos desconhecidos são preservados, para que uma versão antiga do app não apague o que uma versão nova gravou.",
+          },
+          {
+            title: "Criar usuário sem transação entre dois sistemas",
+            body: "A conta fica no Supabase Auth e o perfil no PostgreSQL, sem transação em comum. A API cria a conta, grava perfil e acessos numa transação só e, se essa parte falhar, apaga a conta criada (compensação). Se até a exclusão falhar, a conta órfã é registrada no log para remoção manual.",
+          },
+          {
+            title: "Testes em três camadas: banco, lógica e ponta a ponta",
+            body: "252 asserções em pgTAP testam as regras de acesso direto no PostgreSQL, a última barreira: valem para o app, para a API e para quem chamar o banco com a chave pública. 236 testes de unidade (Vitest) cobrem as regras puras, o normalizador e a fila de sincronização. 50 testes de ponta a ponta com Playwright cobrem o app, entre eles um teste de aceitação com dois celulares: um trabalha offline, os dois editam a mesma ficha, o conflito é resolvido e a ficha muda de responsável. Uma auditoria com axe verifica a acessibilidade, e outro teste confere as telas de 320 px.",
+          },
+        ],
+        stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth e RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
+        links: [{ label: "Ver a demo", href: "https://rastrolab-demo.vercel.app", primary: true }],
+        linkNote: "Entre com o usuário “visitante” e a senha “conheca-o-rastrolab”. Os dados são fictícios.",
+        galleryLabel: "Telas do RastroLab",
+        images: [
+          { src: "/projects/rastrolab-lista.png", label: "Lista de concretagens", alt: "Lista de concretagens do RastroLab no celular: um pilar em andamento com 16 de 20 m³ e duas lajes finalizadas" },
+          { src: "/projects/rastrolab-ficha.png", label: "Ficha", alt: "Ficha de concretagem do RastroLab com os horários de cada caminhão e um alerta de slump de 140 mm fora da faixa de 100 ± 20 mm" },
+          { src: "/projects/rastrolab-pdf.png", label: "Relatório em PDF", alt: "Primeira página do relatório em PDF Rastreabilidade do Concreto, com a tabela de caminhões da concretagem" },
+        ],
+      },
       {
         slug: "psiencontra",
         name: "PsiEncontra",
@@ -827,7 +894,7 @@ const en: Content = {
   },
   projects: {
     label: "Projects",
-    title: "Two case studies, both live and open source",
+    title: "Three case studies, all live",
     problemLabel: "Problem",
     solutionLabel: "Solution",
     decisionsLabel: "Technical decisions",
@@ -837,6 +904,67 @@ const en: Content = {
     glossarySee: "See it in action",
     glossaryClose: "Close",
     items: [
+      {
+        slug: "rastrolab",
+        name: "RastroLab",
+        kicker: "Product in development, already in use in the field",
+        badges: ["In development", "Private code"],
+        tagline:
+          "An app for construction quality control, starting with the concrete pour log. It began with a request from a field engineer, who uses it on real pours at an urban infrastructure project.",
+        problem:
+          "When a concrete pour is inspected, every truck produces a record: invoice number, times of leaving the plant, arrival and discharge, slump, temperature, volume and added water. The technician fills this in on site, often with no signal, and later builds the report in the client's template. The starting point was an HTML form that kept everything on the phone itself: no team, no history and no copy off the device.",
+        solution:
+          "A PWA that works offline and syncs when the signal returns. Each technician signs in with a username and password created by the administrator, sees only the projects they work on and logs the pour sheets on the phone, with real-time alerts (time to arrival, time to finish discharging, concrete temperature) and the PDF report in the official template. Each sheet has an owner, can be handed to another technician and keeps the history of every field changed. The first phase is complete and has been in use in the field since November 2026.",
+        decisions: [
+          {
+            title: "Custom sync, with visible conflicts",
+            body: "The app is offline-first: every record has a version number, and whatever is done without a connection goes into an outbox queue and is sent when the signal returns. If someone else changed the same sheet in the meantime, the app shows the conflict to the person editing instead of overwriting it. I evaluated off-the-shelf sync services, but they solve true simultaneous editing, which doesn't exist here: each sheet has one owner at a time.",
+            terms: [
+              {
+                id: "offline",
+                text: "offline-first",
+                title: "Offline-first",
+                def: "Data is written to the device first and only then sent to the server. The app opens and works without internet.",
+                example: "Example: a technician logs three trucks in a basement with no signal; when they come back up, the three sheets sync on their own.",
+              },
+            ],
+          },
+          {
+            title: "A Go API that never sees more than the user does",
+            body: "The API runs every request inside a transaction with the identity of the caller, so the database's access rules (RLS) still apply. The API's database role has access to no table at all: a query that forgot to assume the user gets “permission denied” instead of the data of every company.",
+            terms: [
+              {
+                id: "rls",
+                text: "RLS",
+                title: "RLS",
+                def: "Row-level security: rules inside PostgreSQL that decide which rows each user can read or change.",
+                example: "Example: a technician on project A asks for the list of sheets and the database returns only project A's, even if the query has no filter.",
+              },
+            ],
+          },
+          {
+            title: "The phone's database as a distributed schema",
+            body: "Each phone upgrades its own database when the app opens, sometimes weeks later and skipping versions. Every sheet that enters the app (from the device, the server or a backup) goes through a single normalizer that fills in missing fields, and unknown fields are preserved, so an old version of the app doesn't erase what a newer version wrote.",
+          },
+          {
+            title: "Creating a user without a transaction across two systems",
+            body: "The account lives in Supabase Auth and the profile in PostgreSQL, with no shared transaction. The API creates the account, writes the profile and access rows in a single transaction and, if that part fails, deletes the account it created (compensation). If even the deletion fails, the orphaned account is written to the log for manual removal.",
+          },
+          {
+            title: "Tests in three layers: database, logic and end to end",
+            body: "252 pgTAP assertions test the access rules directly in PostgreSQL, the last barrier: they hold for the app, for the API and for anyone calling the database with the public key. 236 unit tests (Vitest) cover the pure rules, the normalizer and the sync queue. 50 end-to-end tests with Playwright cover the app, including an acceptance test with two phones: one works offline, both edit the same sheet, the conflict is resolved and the sheet changes owner. An axe audit checks accessibility, and another test checks the 320 px screens.",
+          },
+        ],
+        stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth and RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
+        links: [{ label: "View the demo", href: "https://rastrolab-demo.vercel.app", primary: true }],
+        linkNote: "Sign in with the username “visitante” and the password “conheca-o-rastrolab”. The data is fictional.",
+        galleryLabel: "RastroLab screens",
+        images: [
+          { src: "/projects/rastrolab-lista.png", label: "Pour list", alt: "RastroLab pour list on a phone: a column in progress with 16 of 20 m³ and two finished slabs" },
+          { src: "/projects/rastrolab-ficha.png", label: "Pour sheet", alt: "RastroLab pour sheet with the times of each truck and a slump alert, 140 mm outside the 100 ± 20 mm range" },
+          { src: "/projects/rastrolab-pdf.png", label: "PDF report", alt: "First page of the Rastreabilidade do Concreto PDF report, with the table of trucks for the pour" },
+        ],
+      },
       {
         slug: "psiencontra",
         name: "PsiEncontra",
