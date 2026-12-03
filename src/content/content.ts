@@ -51,6 +51,8 @@ export type Project = {
   slug: string;
   name: string;
   kicker: string;
+  /** Accessible name of the screenshot switcher; falls back to `projects.galleryLabel`. */
+  galleryLabel?: string;
   /** Short status pills shown next to the name (e.g. "In development", "Private code"). */
   badges?: string[];
   tagline: string;
@@ -323,6 +325,12 @@ const pt: Content = {
         stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth e RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
         links: [{ label: "Ver a demo", href: "https://rastrolab-demo.vercel.app", primary: true }],
         linkNote: "Entre com o usuário “visitante” e a senha “conheca-o-rastrolab”. Os dados são fictícios.",
+        galleryLabel: "Telas do RastroLab",
+        images: [
+          { src: "/projects/rastrolab-lista.png", label: "Lista de concretagens", alt: "Lista de concretagens do RastroLab no celular: um pilar em andamento com 16 de 20 m³ e duas lajes finalizadas" },
+          { src: "/projects/rastrolab-ficha.png", label: "Ficha", alt: "Ficha de concretagem do RastroLab com os horários de cada caminhão e um alerta de slump de 140 mm fora da faixa de 100 ± 20 mm" },
+          { src: "/projects/rastrolab-pdf.png", label: "Relatório em PDF", alt: "Primeira página do relatório em PDF Rastreabilidade do Concreto, com a tabela de caminhões da concretagem" },
+        ],
       },
       {
         slug: "psiencontra",
@@ -950,6 +958,12 @@ const en: Content = {
         stack: ["Go", "pgx", "PostgreSQL", "Supabase (Auth and RLS)", "React 19", "TypeScript", "Vite", "Dexie (IndexedDB)", "PWA", "Tailwind 4", "jsPDF", "Playwright", "pgTAP", "Sentry", "Railway", "Vercel"],
         links: [{ label: "View the demo", href: "https://rastrolab-demo.vercel.app", primary: true }],
         linkNote: "Sign in with the username “visitante” and the password “conheca-o-rastrolab”. The data is fictional.",
+        galleryLabel: "RastroLab screens",
+        images: [
+          { src: "/projects/rastrolab-lista.png", label: "Pour list", alt: "RastroLab pour list on a phone: a column in progress with 16 of 20 m³ and two finished slabs" },
+          { src: "/projects/rastrolab-ficha.png", label: "Pour sheet", alt: "RastroLab pour sheet with the times of each truck and a slump alert, 140 mm outside the 100 ± 20 mm range" },
+          { src: "/projects/rastrolab-pdf.png", label: "PDF report", alt: "First page of the Rastreabilidade do Concreto PDF report, with the table of trucks for the pour" },
+        ],
       },
       {
         slug: "psiencontra",

@@ -181,7 +181,7 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
       {p.images && (
         <ProjectGallery
           shots={p.images}
-          label={l.galleryLabel}
+          label={p.galleryLabel ?? l.galleryLabel}
           extra={p.demo && { label: p.demo.tab, badge: p.demo.badge, content: <IpsativeDemo copy={p.demo} /> }}
         />
       )}
