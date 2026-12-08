@@ -451,7 +451,7 @@ export function Terminal({ t, projects, person }: Props) {
               hide();
             }
           }}
-          className="term-in fixed inset-x-0 bottom-0 z-40 flex max-h-[62vh] flex-col overflow-hidden rounded-t-2xl border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] text-fg shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-h-[min(70vh,32rem)] sm:w-[min(35rem,calc(100vw-2rem))] sm:rounded-xl sm:border sm:pb-0"
+          className="term-in fixed inset-x-0 bottom-0 z-40 flex max-h-[62vh] flex-col glass glass-strong overflow-hidden rounded-t-2xl pb-[env(safe-area-inset-bottom)] text-fg shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-h-[min(70vh,32rem)] sm:w-[min(35rem,calc(100vw-2rem))] sm:rounded-2xl sm:pb-0"
         >
           <div className="flex flex-none items-center justify-between gap-3 bg-band py-2 pr-2 pl-3.5 text-band-ink">
             <p className="flex min-w-0 items-baseline gap-2">
