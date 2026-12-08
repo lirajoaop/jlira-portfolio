@@ -19,9 +19,9 @@
   --glass-edge: rgba(255, 255, 255, 0.85);
   --glass-line: rgba(20, 33, 43, 0.08);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 32px rgba(3, 28, 36, 0.08);
-  --blob-1: rgba(0, 125, 156, 0.28);
-  --blob-2: rgba(60, 196, 230, 0.25);
-  --blob-3: rgba(124, 108, 230, 0.16);
+  --blob-1: rgba(0, 125, 156, 0.14);
+  --blob-2: rgba(60, 196, 230, 0.12);
+  --blob-3: rgba(124, 108, 230, 0.07);
   --band-2: #2bb3d4;
   color-scheme: light;
 }
@@ -43,9 +43,9 @@
   --glass-edge: rgba(255, 255, 255, 0.14);
   --glass-line: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 8px 32px rgba(0, 0, 0, 0.35);
-  --blob-1: rgba(0, 125, 156, 0.35);
-  --blob-2: rgba(60, 196, 230, 0.16);
-  --blob-3: rgba(124, 108, 230, 0.18);
+  --blob-1: rgba(0, 125, 156, 0.18);
+  --blob-2: rgba(60, 196, 230, 0.08);
+  --blob-3: rgba(124, 108, 230, 0.07);
   --band-2: #0a7d99;
   color-scheme: dark;
 }
@@ -111,6 +111,25 @@ body::before {
   backdrop-filter: blur(20px) saturate(160%);
 }
 .glass-strong { background: var(--glass-strong); }
+/* Floating nav: band-tinted glass, so its white text stays readable over light content too.
+   The blur sits on ::before: a backdrop-filter on the bar itself would trap the fixed terminal panel inside it. */
+.glass-nav {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 10px 30px rgba(3, 28, 36, 0.2);
+}
+.glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--band) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+/* Open phone menu: large text over moving content, so the glass goes nearly opaque. */
+.glass-nav:has(details[open])::before { background: color-mix(in srgb, var(--band) 96%, transparent); }
 /* Glass on the colored band: white-tinted, so it reads as frosted over the gradient. */
 .glass-band {
   background: rgba(255, 255, 255, 0.12);
@@ -132,11 +151,13 @@ body::before {
     var(--band);
 }
 @supports not (backdrop-filter: blur(1px)) {
+  .glass-nav::before { background: var(--band); }
   .glass { background: var(--surface); }
   .glass-band { background: rgba(255, 255, 255, 0.2); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--surface); backdrop-filter: none; }
+  .glass-nav::before { background: var(--band); backdrop-filter: none; }
 }
 
 ::selection {

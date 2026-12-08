@@ -75,7 +75,7 @@ export function ProjectGallery({ shots, label, extra }: { shots: Shot[]; label: 
           </button>
         ))}
       </div>
-      <div hidden={showExtra} className="relative mt-3 overflow-hidden rounded-xl border border-glass-edge shadow-xl">
+      <div hidden={showExtra} className="relative mt-3 overflow-hidden rounded-md border border-line">
         {shots.map((s, i) => (
           <Image
             key={s.src}

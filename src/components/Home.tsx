@@ -53,9 +53,11 @@ function Hero({ locale }: { locale: Locale }) {
   const navLabel = locale === "pt" ? "Principal" : "Main";
   const bandLink = "rounded-sm text-band-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink";
   return (
-    <header id="top" className="group/hero band-mesh text-band-ink">
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-        <div className="glass-band flex h-16 items-center justify-between gap-4 rounded-2xl pr-3 pl-5">
+    <>
+    {/* Floating glass bar: stays on top while the page scrolls under it, so the blur has something to show */}
+    <div className="group/hero sticky top-0 z-30 px-4 pt-3 text-band-ink sm:px-6">
+      <div className="glass-nav mx-auto max-w-6xl rounded-2xl">
+        <div className="flex h-16 items-center justify-between gap-4 pr-3 pl-5">
           <a href={locale === "pt" ? "/" : "/en"} className={`text-[15px] font-bold ${bandLink}`}>
             jplira.dev
           </a>
@@ -79,7 +81,7 @@ function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/* Phone menu: opens inside the band and pushes the hero down; shown while the MobileMenu <details> is open */}
-        <nav id="mobile-nav" aria-label={navLabel} className="hidden border-t border-band-ink/30 group-has-[details[open]]/hero:block md:hidden!">
+        <nav id="mobile-nav" aria-label={navLabel} className="hidden border-t border-band-ink/30 px-5 group-has-[details[open]]/hero:block md:hidden!">
           <ul>
             {c.nav.map((n) => (
               <li key={n.href} className="border-b border-band-ink/30">
@@ -90,7 +92,12 @@ function Hero({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
+      </div>
+    </div>
 
+    {/* The band starts under the floating bar (pt-3 + h-16 = 4.75rem) */}
+    <header id="top" className="band-mesh -mt-[4.75rem] pt-[4.75rem] text-band-ink">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 pt-14 pb-20 sm:pt-20 sm:pb-28 md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-14">
           <div className="glass-band grid w-fit place-items-center rounded-[2rem] p-5 sm:p-7"><Monogram draw className="size-24 sm:size-32 lg:size-44" j="var(--band-ink)" p="var(--band-deep)" /></div>
           <div>
@@ -128,6 +135,7 @@ function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
     </header>
+    </>
   );
 }
 
@@ -254,7 +262,7 @@ function Learning({ locale }: { locale: Locale }) {
                     {f.org} <span className={pill}>{f.badge}</span>
                   </p>
                   <p className="mt-2 max-w-[68ch] leading-relaxed text-muted">{f.body}</p>
-                  <ol className="mt-4 grid gap-x-10 gap-y-5 rounded-xl bg-glass-line p-5 sm:grid-cols-2">
+                  <ol className="mt-4 grid gap-x-10 gap-y-5 rounded-md bg-surface-2 p-5 sm:grid-cols-2">
                     {f.modules.map((m) => (
                       <li key={m.n} className="flex gap-3">
                         <span className="font-black text-accent tabular-nums" aria-hidden>{m.n}</span>
