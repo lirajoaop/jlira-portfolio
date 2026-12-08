@@ -130,6 +130,11 @@ body::before {
 }
 /* Open phone menu: large text over moving content, so the glass goes nearly opaque. */
 .glass-nav:has(details[open])::before { background: color-mix(in srgb, var(--band) 96%, transparent); }
+/* Auto-hiding nav. It moves with `top`, not `transform`: a transform would become the containing block
+   for the fixed terminal panel inside the bar. It stays put while the phone menu or the terminal is open,
+   or while it holds keyboard focus. 7.5rem clears the bar (4.75rem) and its shadow. */
+.nav-autohide { transition: top 0.3s ease; }
+.nav-autohide[data-hidden]:not(:has(details[open], [aria-expanded="true"], :focus-visible)) { top: -7.5rem; }
 /* Glass on the colored band: white-tinted, so it reads as frosted over the gradient. */
 .glass-band {
   background: rgba(255, 255, 255, 0.12);
@@ -269,6 +274,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .term-in { animation: none; }
+  .nav-autohide { transition: none; }
   .monogram-draw path { animation: none; stroke-dashoffset: 0; }
   .timeline > li[data-current]::after { animation: none; opacity: 0; }
 }
