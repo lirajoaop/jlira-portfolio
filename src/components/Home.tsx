@@ -1,5 +1,6 @@
 import { content, site, type Locale, type Project } from "@/content/content";
 import { MobileMenu } from "./MobileMenu";
+import { NavAutoHide } from "./NavAutoHide";
 import { ThemeToggle } from "./ThemeToggle";
 import { Terminal } from "./Terminal";
 import { FlowExplorer } from "./FlowExplorer";
@@ -54,8 +55,9 @@ function Hero({ locale }: { locale: Locale }) {
   const bandLink = "rounded-sm text-band-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink";
   return (
     <>
-    {/* Floating glass bar: stays on top while the page scrolls under it, so the blur has something to show */}
-    <div className="group/hero sticky top-0 z-30 px-4 pt-3 text-band-ink sm:px-6">
+    {/* Floating glass bar: sticky, hides while scrolling down and returns on scroll up (NavAutoHide + .nav-autohide) */}
+    <div id="site-nav" className="nav-autohide group/hero sticky top-0 z-30 px-4 pt-3 text-band-ink sm:px-6">
+      <NavAutoHide targetId="site-nav" />
       <div className="glass-nav mx-auto max-w-6xl rounded-2xl">
         <div className="flex h-16 items-center justify-between gap-4 pr-3 pl-5">
           <a href={locale === "pt" ? "/" : "/en"} className={`text-[15px] font-bold ${bandLink}`}>
