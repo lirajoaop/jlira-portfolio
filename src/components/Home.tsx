@@ -53,9 +53,11 @@ function Hero({ locale }: { locale: Locale }) {
   const navLabel = locale === "pt" ? "Principal" : "Main";
   const bandLink = "rounded-sm text-band-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink";
   return (
-    <header id="top" className="group/hero bg-band text-band-ink">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-16 items-center justify-between gap-4">
+    <>
+    {/* Floating glass bar: stays on top while the page scrolls under it, so the blur has something to show */}
+    <div className="group/hero sticky top-0 z-30 px-4 pt-3 text-band-ink sm:px-6">
+      <div className="glass-nav mx-auto max-w-6xl rounded-2xl">
+        <div className="flex h-16 items-center justify-between gap-4 pr-3 pl-5">
           <a href={locale === "pt" ? "/" : "/en"} className={`text-[15px] font-bold ${bandLink}`}>
             jplira.dev
           </a>
@@ -79,7 +81,7 @@ function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/* Phone menu: opens inside the band and pushes the hero down; shown while the MobileMenu <details> is open */}
-        <nav id="mobile-nav" aria-label={navLabel} className="hidden border-t border-band-ink/30 group-has-[details[open]]/hero:block md:hidden!">
+        <nav id="mobile-nav" aria-label={navLabel} className="hidden border-t border-band-ink/30 px-5 group-has-[details[open]]/hero:block md:hidden!">
           <ul>
             {c.nav.map((n) => (
               <li key={n.href} className="border-b border-band-ink/30">
@@ -90,9 +92,14 @@ function Hero({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
+      </div>
+    </div>
 
+    {/* The band starts under the floating bar (pt-3 + h-16 = 4.75rem) */}
+    <header id="top" className="band-mesh -mt-[4.75rem] pt-[4.75rem] text-band-ink">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 pt-14 pb-20 sm:pt-20 sm:pb-28 md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-14">
-          <Monogram draw className="size-28 sm:size-40 lg:size-56" j="var(--band-ink)" p="var(--band-deep)" />
+          <div className="glass-band grid w-fit place-items-center rounded-[2rem] p-5 sm:p-7"><Monogram draw className="size-24 sm:size-32 lg:size-44" j="var(--band-ink)" p="var(--band-deep)" /></div>
           <div>
             <h1 className="text-[3.25rem] leading-[0.95] font-black tracking-[-0.035em] text-balance sm:text-7xl lg:text-[6.5rem]">{site.name}</h1>
             <p className="mt-6 max-w-2xl text-xl leading-snug font-medium text-pretty sm:text-2xl">
@@ -100,10 +107,10 @@ function Hero({ locale }: { locale: Locale }) {
             </p>
             <p className="mt-4 max-w-2xl leading-relaxed text-pretty">{h.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#projetos" className="inline-flex items-center rounded-md bg-band-ink px-5 py-3 text-[15px] font-bold text-band transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink">
+              <a href="#projetos" className="inline-flex items-center rounded-xl bg-band-ink px-5 py-3 shadow-lg text-[15px] font-bold text-band transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink">
                 {h.ctaPrimary}
               </a>
-              <a href={site.cv[locale]} download className="inline-flex items-center gap-2 rounded-md border-2 border-band-ink px-5 py-2.5 text-[15px] font-medium transition-colors hover:bg-band-ink hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink">
+              <a href={site.cv[locale]} download className="glass-band inline-flex items-center gap-2 rounded-xl px-5 py-3 text-[15px] font-medium transition-colors hover:bg-band-ink hover:text-band focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band-ink">
                 <Icon.down /> {h.ctaSecondary}
               </a>
               {/* one unit, so the two icons wrap together on narrow screens; -ml-3 lines the icon glyph up with the text edge */}
@@ -116,7 +123,7 @@ function Hero({ locale }: { locale: Locale }) {
                 </a>
               </div>
             </div>
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-[15px]">
+            <dl className="glass-band mt-10 flex w-fit flex-wrap gap-x-10 gap-y-3 rounded-2xl px-6 py-4 text-[15px]">
               {h.facts.map((f) => (
                 <div key={f.k}>
                   <dt className="text-sm">{f.k}</dt>
@@ -128,6 +135,7 @@ function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
     </header>
+    </>
   );
 }
 
@@ -340,8 +348,9 @@ function Contact({ locale }: { locale: Locale }) {
   const c = content[locale];
   const k = c.contact;
   return (
-    <div className="bg-band text-band-ink">
-      <section id="contato" aria-labelledby="contato-title" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div className="band-mesh text-band-ink">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <section id="contato" aria-labelledby="contato-title" className="glass-band rounded-3xl p-6 sm:p-12">
         <h2 id="contato-title" className="reveal text-4xl font-black tracking-[-0.03em] text-balance [--reveal-block:var(--band-deep)] [--reveal-ink:var(--band-ink)] sm:text-5xl">{k.title}</h2>
         <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-pretty">{k.body}</p>
         <a href={`mailto:${site.email}`} className="mt-8 inline-block rounded-sm text-xl font-bold break-all underline decoration-band-ink/60 decoration-2 underline-offset-[6px] hover:decoration-band-ink hover:decoration-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-band-ink sm:text-2xl">
@@ -359,6 +368,7 @@ function Contact({ locale }: { locale: Locale }) {
           </ButtonLink>
         </div>
       </section>
+      </div>
     </div>
   );
 }
