@@ -699,9 +699,9 @@ const pt: Content = {
     degreesLabel: "Graduação",
     coursesLabel: "Cursos e certificações",
     featured: {
-      badge: "Em conclusão em 2026",
+      badge: "Concluído em 2026",
       name: "Engenharia de Software com IA",
-      org: "Geração Tech 4.0, FullCycle, 96h",
+      org: "Geração Tech 4.0, FullCycle, 96h, Top 50, Medalha de Bronze",
       body: "Um programa de engenharia de software com IA aplicada ao ciclo inteiro de desenvolvimento, do ambiente ao system design.",
       modules: [
         { n: "01", title: "Engenharia de Software e IA aplicada", body: "Ambiente com Docker, revisão de POO, SOLID e Clean Architecture, e IA para refatoração, code review e geração de código." },
@@ -1308,9 +1308,9 @@ const en: Content = {
     degreesLabel: "Degrees",
     coursesLabel: "Courses and certifications",
     featured: {
-      badge: "Finishing in 2026",
+      badge: "Completed in 2026",
       name: "Software Engineering with AI",
-      org: "Geração Tech 4.0, FullCycle, 96h",
+      org: "Geração Tech 4.0, FullCycle, 96h, Top 50, Bronze Medal",
       body: "A software engineering program that applies AI across the whole development cycle, from environment setup to system design.",
       modules: [
         { n: "01", title: "Software engineering & applied AI", body: "Docker environments, a review of OOP, SOLID and Clean Architecture, and AI for refactoring, code review and code generation." },
