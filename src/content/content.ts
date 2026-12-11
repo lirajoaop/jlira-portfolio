@@ -699,7 +699,7 @@ const pt: Content = {
     degreesLabel: "Graduação",
     coursesLabel: "Cursos e certificações",
     featured: {
-      badge: "Em conclusão em 2026",
+      badge: "Concluído em 2026",
       name: "Engenharia de Software com IA",
       org: "Geração Tech 4.0, FullCycle, 96h",
       body: "Um programa de engenharia de software com IA aplicada ao ciclo inteiro de desenvolvimento, do ambiente ao system design.",
@@ -1308,7 +1308,7 @@ const en: Content = {
     degreesLabel: "Degrees",
     coursesLabel: "Courses and certifications",
     featured: {
-      badge: "Finishing in 2026",
+      badge: "Completed in 2026",
       name: "Software Engineering with AI",
       org: "Geração Tech 4.0, FullCycle, 96h",
       body: "A software engineering program that applies AI across the whole development cycle, from environment setup to system design.",
