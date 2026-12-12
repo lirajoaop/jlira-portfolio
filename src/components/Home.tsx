@@ -177,7 +177,7 @@ function ProjectCase({ p, locale, n, total }: { p: Project; locale: Locale; n: n
     <article id={p.slug} aria-labelledby={`${p.slug}-name`} className="py-16 first:pt-0 last:pb-0">
       <p className="flex items-baseline gap-3 font-medium text-accent">
         <span className="font-black tabular-nums">{pad(n)}<span className="font-medium text-muted">/{pad(total)}</span></span>
-        <span aria-hidden className="h-px w-6 bg-accent/50 self-center" />
+        <span aria-hidden className="mt-[0.5lh] h-px w-6 shrink-0 self-start bg-accent/50" />
         {p.kicker}
       </p>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
