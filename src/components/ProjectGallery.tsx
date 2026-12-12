@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DEMO_EVENT } from "./IpsativeDemo";
 
-type Shot = { src: string; alt: string; label: string };
+type Shot = { src: string; srcDark?: string; alt: string; label: string };
 type Box = { x: number; y: number; w: number; h: number };
 
 type Extra = { label: string; badge: string; content: ReactNode };
@@ -77,16 +77,17 @@ export function ProjectGallery({ shots, label, extra }: { shots: Shot[]; label: 
       </div>
       <div hidden={showExtra} className="relative mt-3 overflow-hidden rounded-md border border-line">
         {shots.map((s, i) => (
-          <Image
+          <div
             key={s.src}
-            src={s.src}
-            alt={s.alt}
-            width={1920}
-            height={985}
-            sizes="(min-width: 1152px) 850px, 100vw"
             aria-hidden={i !== active}
             className={`transition-opacity duration-200 motion-reduce:transition-none ${i === 0 ? "relative" : "absolute inset-0"} ${i === active ? "opacity-100" : "opacity-0"}`}
-          />
+          >
+            <Image src={s.src} alt={s.alt} width={1920} height={985} sizes="(min-width: 1152px) 850px, 100vw" className={s.srcDark ? "[[data-theme=dark]_&]:hidden" : ""} />
+            {/* Same screen in the app's dark theme, shown while the site is dark. */}
+            {s.srcDark && (
+              <Image src={s.srcDark} alt={s.alt} width={1920} height={985} sizes="(min-width: 1152px) 850px, 100vw" className="hidden [[data-theme=dark]_&]:block" />
+            )}
+          </div>
         ))}
       </div>
       {extra && (

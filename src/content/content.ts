@@ -63,7 +63,8 @@ export type Project = {
   links: { label: string; href: string; primary?: boolean }[];
   /** Small line under the buttons (e.g. demo credentials). */
   linkNote?: string;
-  images?: { src: string; alt: string; label: string }[];
+  /** `srcDark` replaces `src` while the site is in dark theme. */
+  images?: { src: string; srcDark?: string; alt: string; label: string }[];
   flow?: { step: string; detail: string }[];
   demo?: IpsativeDemoCopy;
 };
@@ -327,9 +328,9 @@ const pt: Content = {
         linkNote: "Entre com o usuário “visitante” e a senha “conheca-o-rastrolab”. Os dados são fictícios.",
         galleryLabel: "Telas do RastroLab",
         images: [
-          { src: "/projects/rastrolab-lista.png", label: "Lista de concretagens", alt: "Lista de concretagens do RastroLab no celular: um pilar em andamento com 16 de 20 m³ e duas lajes finalizadas" },
-          { src: "/projects/rastrolab-ficha.png", label: "Ficha", alt: "Ficha de concretagem do RastroLab com os horários de cada caminhão e um alerta de slump de 140 mm fora da faixa de 100 ± 20 mm" },
-          { src: "/projects/rastrolab-pdf.png", label: "Relatório em PDF", alt: "Primeira página do relatório em PDF Rastreabilidade do Concreto, com a tabela de caminhões da concretagem" },
+          { src: "/projects/rastrolab-lista.png", srcDark: "/projects/rastrolab-lista-dark.png", label: "Lista de concretagens", alt: "Três telas da lista de concretagens do RastroLab no celular: a lista completa, o filtro “Este mês” ativo e o intervalo de datas aberto, com Início e Fim" },
+          { src: "/projects/rastrolab-ficha.png", srcDark: "/projects/rastrolab-ficha-dark.png", label: "Ficha", alt: "Três telas de ficha do RastroLab no celular: o resumo de uma laje finalizada com 40 m³, o caminhão com slump de 140 mm fora da faixa de 100 ± 20 mm e um pilar em andamento com um caminhão descarregando" },
+          { src: "/projects/rastrolab-pdf.png", srcDark: "/projects/rastrolab-pdf-dark.png", label: "Relatório em PDF", alt: "Primeira página do relatório em PDF Rastreabilidade do Concreto, com a tabela de caminhões da concretagem" },
         ],
       },
       {
@@ -960,9 +961,9 @@ const en: Content = {
         linkNote: "Sign in with the username “visitante” and the password “conheca-o-rastrolab”. The data is fictional.",
         galleryLabel: "RastroLab screens",
         images: [
-          { src: "/projects/rastrolab-lista.png", label: "Pour list", alt: "RastroLab pour list on a phone: a column in progress with 16 of 20 m³ and two finished slabs" },
-          { src: "/projects/rastrolab-ficha.png", label: "Pour sheet", alt: "RastroLab pour sheet with the times of each truck and a slump alert, 140 mm outside the 100 ± 20 mm range" },
-          { src: "/projects/rastrolab-pdf.png", label: "PDF report", alt: "First page of the Rastreabilidade do Concreto PDF report, with the table of trucks for the pour" },
+          { src: "/projects/rastrolab-lista.png", srcDark: "/projects/rastrolab-lista-dark.png", label: "Pour list", alt: "Three screens of the RastroLab pour list on a phone: the full list, the “Este mês” (this month) filter on, and the date range picker open, with start and end" },
+          { src: "/projects/rastrolab-ficha.png", srcDark: "/projects/rastrolab-ficha-dark.png", label: "Pour sheet", alt: "Three RastroLab pour sheet screens on a phone: the summary of a finished 40 m³ slab, the truck with a 140 mm slump outside the 100 ± 20 mm range, and a column in progress with a truck unloading" },
+          { src: "/projects/rastrolab-pdf.png", srcDark: "/projects/rastrolab-pdf-dark.png", label: "PDF report", alt: "First page of the Rastreabilidade do Concreto PDF report, with the table of trucks for the pour" },
         ],
       },
       {
