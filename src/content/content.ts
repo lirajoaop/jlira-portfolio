@@ -262,7 +262,7 @@ const pt: Content = {
   },
   projects: {
     label: "Projetos",
-    title: "Três estudos de caso, todos no ar",
+    title: "Quatro estudos de caso, todos no ar",
     problemLabel: "Problema",
     solutionLabel: "Solução",
     decisionsLabel: "Decisões técnicas",
@@ -422,6 +422,60 @@ const pt: Content = {
           { src: "/projects/result.png", label: "Resultado", alt: "Tela de resultado do PsiEncontra com gráficos radar de abordagens teóricas e campos de atuação" },
           { src: "/projects/questionnaire.png", label: "Questionário", alt: "Pergunta 15 de 76 do modo detalhado do PsiEncontra, com escala de 1 (Discordo totalmente) a 5 (Concordo totalmente)" },
           { src: "/projects/landing.png", label: "Página inicial", alt: "Página inicial do PsiEncontra" },
+        ],
+      },
+      {
+        slug: "vota-ai",
+        name: "Vota aí",
+        kicker: "Jogo multiplayer em tempo real, com servidor em Go",
+        tagline:
+          "Um jogo de festa para 3 a 12 pessoas: sai uma carta “quem da roda é mais provável de...”, cada jogador vota pelo próprio celular e o mais votado leva a carta. Se houver uma TV por perto, ela vira o telão da partida.",
+        problem:
+          "Um jogo de festa precisa começar em instantes, só com os celulares de quem está na roda, sem instalar aplicativo nem criar conta. A parte técnica é manter todos os aparelhos na mesma rodada ao mesmo tempo, com voto secreto e prazo comum, mesmo quando a conexão de alguém cai no meio da partida.",
+        solution:
+          "Quem cria a sala recebe um código de quatro letras e um link, e os demais entram pelo navegador. O servidor em Go guarda o estado da partida, aplica as regras e envia cada mudança por WebSocket aos celulares e ao telão. São 120 cartas em português e 120 em inglês, além das que o próprio grupo escreve. Não há cadastro nem banco de dados: a sala existe só na memória do servidor e é encerrada após 10 minutos sem ninguém conectado. A primeira partida completa com amigos orientou correções no contador de votos, no empate do placar e nas configurações da sala.",
+        decisions: [
+          {
+            title: "Uma goroutine por sala, sem mutex na partida",
+            body: "Só a goroutine da sala lê e altera o estado da partida. Votos, quedas de conexão e prazos esgotados entram na fila de um canal e são aplicados um de cada vez, na ordem de chegada. Um voto enviado no último segundo e o fim do tempo nunca alteram a rodada ao mesmo tempo, e as regras do jogo ficam em código sequencial, sem travas. O único mutex protege o registro de salas abertas.",
+          },
+          {
+            title: "Voto secreto garantido no servidor",
+            body: "A cada mudança, o servidor monta um snapshot para cada conexão. O jogador recebe o próprio voto e, dos outros, apenas se já votaram; a revelação traz só a contagem. Esconder os votos na interface não bastaria: quem inspecionasse o tráfego no navegador os encontraria. Aqui, os votos alheios nunca chegam ao aparelho.",
+            terms: [
+              {
+                id: "snapshot",
+                text: "snapshot",
+                title: "Snapshot",
+                def: "Uma cópia completa do estado naquele instante, e não apenas do que mudou desde a última mensagem.",
+                example: "Exemplo: um celular fica sem sinal por duas rodadas; ao reconectar, um único snapshot traz a partida como ela está agora.",
+              },
+            ],
+          },
+          {
+            title: "Reconexão no mesmo lugar",
+            body: "Ao entrar na sala, o navegador guarda um token aleatório. Se a conexão cai, o cliente tenta de novo em intervalos crescentes, e o token devolve o mesmo lugar, com as mesmas cartas. Enquanto isso, a rodada não trava: a revelação espera apenas os jogadores conectados.",
+          },
+          {
+            title: "Um só prazo para todas as telas",
+            body: "O prazo da votação é definido pelo servidor, e cada mensagem de estado leva também a hora do servidor. O cliente calcula a diferença em relação a um relógio monotônico do navegador, então um celular com a hora errada mostra a mesma contagem regressiva do telão.",
+          },
+          {
+            title: "Testes que não esperam o relógio",
+            body: "O relógio do servidor é injetável: os testes adiantam o tempo para encerrar uma votação de 30 segundos ou uma sala ociosa sem espera real. No CI, a suíte em Go roda com o detector de corridas, e o Vitest cobre as telas e a conexão do frontend.",
+          },
+        ],
+        stack: ["Go", "WebSocket", "React 19", "TypeScript", "Vite", "Tailwind 4", "Vitest", "Docker", "Railway", "Vercel"],
+        links: [
+          { label: "Ver ao vivo", href: "https://vota-ai-five.vercel.app", primary: true },
+          { label: "Código", href: "https://github.com/lirajoaop/vota-ai" },
+        ],
+        linkNote: "Uma partida começa com pelo menos 3 jogadores conectados.",
+        galleryLabel: "Telas do Vota aí",
+        images: [
+          { src: "/projects/vota-ai-votacao.png", label: "Votação", alt: "Votação no Vota aí: a TV mostra a carta “Quem da roda é mais provável de fazer amizade com o segurança?”, quem já votou e 26 segundos restantes; ao lado, o celular mostra a lista de jogadores com o voto em Lucas e a mesma contagem" },
+          { src: "/projects/vota-ai-revelacao.png", label: "Revelação", alt: "Revelação no Vota aí: a TV mostra que Lucas leva a carta, com 3 votos, seguido de Marina e Rafael, com 1 voto cada; ao lado, o celular do anfitrião pede para olhar para a TV e traz os botões Próxima carta e Pausar" },
+          { src: "/projects/vota-ai-celular.png", label: "Só com celulares", alt: "Três telas do Vota aí no celular, sem telão: a sala com código e cinco jogadores, a votação com a carta e a lista de nomes, e a revelação com a contagem de votos" },
         ],
       },
       {
@@ -895,7 +949,7 @@ const en: Content = {
   },
   projects: {
     label: "Projects",
-    title: "Three case studies, all live",
+    title: "Four case studies, all live",
     problemLabel: "Problem",
     solutionLabel: "Solution",
     decisionsLabel: "Technical decisions",
@@ -1043,6 +1097,60 @@ const en: Content = {
           { src: "/projects/result.png", label: "Results", alt: "PsiEncontra results screen with radar charts for theoretical approaches and fields of practice" },
           { src: "/projects/questionnaire.png", label: "Questionnaire", alt: "Question 15 of 76 in the PsiEncontra detailed mode, with a 1 (strongly disagree) to 5 (strongly agree) scale" },
           { src: "/projects/landing.png", label: "Landing page", alt: "PsiEncontra landing page" },
+        ],
+      },
+      {
+        slug: "vota-ai",
+        name: "Vota aí",
+        kicker: "Real-time multiplayer game with a Go server",
+        tagline:
+          "A party game for 3 to 12 people: a “who here is most likely to...” card comes up, everyone votes on their own phone, and whoever gets the most votes takes the card. If there is a TV nearby, it becomes the game's big screen.",
+        problem:
+          "A party game has to start in moments, using only the phones people already have with them, with no app to install and no account to create. The technical side is keeping every device on the same round at the same time, with secret votes and a shared deadline, even when someone's connection drops mid-game.",
+        solution:
+          "Whoever creates the room gets a four-letter code and a link, and everyone else joins from the browser. The Go server holds the game state, applies the rules and sends every change over WebSocket to the phones and the big screen. There are 120 cards in Portuguese and 120 in English, plus the ones the group writes. There is no sign-up and no database: a room lives only in the server's memory and closes after 10 minutes with nobody connected. The first full game with friends led to fixes in the vote counter, tied rankings and the room settings.",
+        decisions: [
+          {
+            title: "One goroutine per room, no mutex in the game",
+            body: "Only the room's goroutine reads and changes the game state. Votes, dropped connections and expired deadlines go into a channel queue and are applied one at a time, in order of arrival. A last-second vote and the end of the timer never change the round at the same time, and the game rules stay as sequential code, free of locks. The only mutex guards the registry of open rooms.",
+          },
+          {
+            title: "Secret votes enforced on the server",
+            body: "On every change, the server builds a snapshot for each connection. Players receive their own vote and, for everyone else, only whether they have voted; the reveal carries just the counts. Hiding votes in the interface wouldn't be enough: anyone inspecting the browser's traffic would find them. Here, other people's votes never reach the device.",
+            terms: [
+              {
+                id: "snapshot",
+                text: "snapshot",
+                title: "Snapshot",
+                def: "A complete copy of the state at that instant, not just what changed since the last message.",
+                example: "Example: a phone loses signal for two rounds; when it reconnects, a single snapshot brings the game as it stands now.",
+              },
+            ],
+          },
+          {
+            title: "Reconnecting to the same seat",
+            body: "On joining a room, the browser stores a random token. If the connection drops, the client retries at increasing intervals, and the token gives back the same seat with the same cards. Meanwhile, the round doesn't stall: the reveal waits only for connected players.",
+          },
+          {
+            title: "One deadline for every screen",
+            body: "The server sets the voting deadline, and every state message also carries the server's time. The client computes the offset from a monotonic browser clock, so a phone with the wrong time shows the same countdown as the big screen.",
+          },
+          {
+            title: "Tests that don't wait for the clock",
+            body: "The server's clock is injectable: tests move time forward to end a 30-second vote or close an idle room without actually waiting. In CI, the Go suite runs with the race detector, and Vitest covers the frontend's screens and connection.",
+          },
+        ],
+        stack: ["Go", "WebSocket", "React 19", "TypeScript", "Vite", "Tailwind 4", "Vitest", "Docker", "Railway", "Vercel"],
+        links: [
+          { label: "Live demo", href: "https://vota-ai-five.vercel.app", primary: true },
+          { label: "Code", href: "https://github.com/lirajoaop/vota-ai" },
+        ],
+        linkNote: "A game starts with at least 3 connected players.",
+        galleryLabel: "Vota aí screens",
+        images: [
+          { src: "/projects/vota-ai-votacao-en.png", label: "Voting", alt: "Voting in Vota aí: the TV shows the card “Who here is most likely to be the last person to leave the party?”, who has voted and 26 seconds left; next to it, the phone shows the player list with a vote for Lucas and the same countdown" },
+          { src: "/projects/vota-ai-revelacao-en.png", label: "Reveal", alt: "Reveal in Vota aí: the TV shows that Lucas takes the card with 3 votes, followed by Maya and Daniel with 1 vote each; next to it, the host's phone says to look at the TV and has the Next card and Pause buttons" },
+          { src: "/projects/vota-ai-celular-en.png", label: "Phones only", alt: "Three Vota aí phone screens, without a TV: the room with its code and five players, voting with the card and the list of names, and the reveal with the vote counts" },
         ],
       },
       {
